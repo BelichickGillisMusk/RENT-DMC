@@ -7,3 +7,6 @@ coverage/
 *.log
 .env*
 !.env.example
+
+# Cached map exports and source geocoding responses
+scripts/map-cache/
