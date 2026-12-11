@@ -1,6 +1,6 @@
 (function () {
-  var PHONE = "628-999-3912";
-  var TEL = "tel:6289993912";
+  var PHONE = "916-678-1090";
+  var TEL = "tel:9166781090";
   var role = null;
 
   var openBtn = document.getElementById("desk-open");

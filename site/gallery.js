@@ -61,6 +61,6 @@
       document.querySelector('.gallery-select').hidden = false;
     })
     .catch(() => {
-      document.getElementById('gallery-error').textContent = 'The photo list could not load. Refresh to try again, or call 628-999-3912.';
+      document.getElementById('gallery-error').textContent = 'The photo list could not load. Refresh to try again, or call 916-678-1090.';
     });
 })();
