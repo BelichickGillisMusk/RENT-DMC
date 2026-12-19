@@ -1,0 +1,25 @@
+# Generated from the live Pages project, then given the repair-form bindings.
+name = "rent-ruby"
+pages_build_output_dir = "dist"
+compatibility_date = "2026-06-23"
+
+[[kv_namespaces]]
+binding = "MAINT"
+id = "fac28f53b8d343e09290766a769f0ffd"
+
+[[send_email]]
+name = "EMAIL"
+
+[[env.production.kv_namespaces]]
+binding = "MAINT"
+id = "fac28f53b8d343e09290766a769f0ffd"
+
+[[env.production.send_email]]
+name = "EMAIL"
+
+[[env.preview.kv_namespaces]]
+binding = "MAINT"
+id = "fac28f53b8d343e09290766a769f0ffd"
+
+[[env.preview.send_email]]
+name = "EMAIL"
