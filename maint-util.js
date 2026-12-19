@@ -247,5 +247,5 @@ export function withMailQueue(response, queueId) {
 }
 
 export function pageShell(title, body) {
-  return `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>${esc(title)}</title></head><body style="margin:0;font:16px/1.45 system-ui,sans-serif;background:#0c2340;color:#fff"><main style="max-width:680px;margin:auto;padding:28px"><h1 style="font:32px Georgia,serif">${esc(title)}</h1>${body}<p><a style="color:#f0d48a" href="tel:6289993912">628-999-3912</a> · <a style="color:#f0d48a" href="mailto:hello@rent-ruby.com">hello@rent-ruby.com</a></p></main></body></html>`;
+  return `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>${esc(title)}</title></head><body style="margin:0;font:16px/1.5 system-ui,sans-serif;background:#ffffff;color:#13294b"><main style="max-width:680px;margin:auto;padding:28px"><h1 style="font:32px Georgia,serif;color:#13294b">${esc(title)}</h1>${body}<p><a style="color:#13294b" href="tel:6289993912">628-999-3912</a> · <a style="color:#13294b" href="mailto:hello@rent-ruby.com">hello@rent-ruby.com</a></p></main></body></html>`;
 }

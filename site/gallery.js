@@ -6,16 +6,41 @@
   let current = 0;
   let touchStart = null;
 
+  function spanish() {
+    return document.documentElement.lang === "es";
+  }
+
+  function words(photo) {
+    const es = spanish();
+    return {
+      title: es && photo.title_es ? photo.title_es : photo.title,
+      caption: es && photo.caption_es ? photo.caption_es : photo.caption
+    };
+  }
+
+  function fillPicker() {
+    picker.replaceChildren();
+    photos.forEach((photo, index) => {
+      const option = document.createElement("option");
+      option.value = String(index);
+      option.textContent = `${index + 1}. ${words(photo).title}`;
+      picker.append(option);
+    });
+  }
+
   function showPhoto(index) {
     current = (index + photos.length) % photos.length;
     const photo = photos[current];
+    const text = words(photo);
     image.srcset = `${photo.small} 800w, ${photo.src} 1400w`;
     image.src = photo.small;
-    image.alt = `${photo.title}. ${photo.caption}`;
+    image.alt = `${text.title}. ${text.caption}`;
     document.getElementById('full-photo').href = photo.src;
-    document.getElementById('photo-title').textContent = photo.title;
-    document.getElementById('photo-caption').textContent = photo.caption;
-    document.getElementById('photo-count').textContent = `${current + 1} of ${photos.length}`;
+    document.getElementById('photo-title').textContent = text.title;
+    document.getElementById('photo-caption').textContent = text.caption;
+    document.getElementById('photo-count').textContent = spanish()
+      ? `${current + 1} de ${photos.length}`
+      : `${current + 1} of ${photos.length}`;
     picker.value = String(current);
   }
 
@@ -50,17 +75,18 @@
     .then(data => {
       if (!Array.isArray(data) || !data.length) throw new Error('No photos available');
       photos = data;
-      photos.forEach((photo, index) => {
-        const option = document.createElement('option');
-        option.value = String(index);
-        option.textContent = `${index + 1}. ${photo.title}`;
-        picker.append(option);
-      });
+      fillPicker();
       showPhoto(0);
+      document.addEventListener("ruby-lang", () => {
+        fillPicker();
+        showPhoto(current);
+      });
       document.querySelector('.gallery-controls').hidden = false;
       document.querySelector('.gallery-select').hidden = false;
     })
     .catch(() => {
-      document.getElementById('gallery-error').textContent = 'The photo list could not load. Refresh to try again, or call 628-999-3912.';
+      document.getElementById('gallery-error').textContent = spanish()
+        ? "La lista de fotos no cargó. Actualice la página o llame al 628-999-3912."
+        : "The photo list could not load. Refresh to try again, or call 628-999-3912.";
     });
 })();
