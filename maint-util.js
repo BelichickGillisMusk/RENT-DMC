@@ -162,8 +162,9 @@ export function staffMessages(env, rec, origin) {
     `Tier: ${tier}`,
     "",
     "This email is the building copy. hello@rent-ruby.com is the public address.",
-    "Owner copy: fsu9913@gmail.com. Manager copy: davecollins01@gmail.com.",
-    "No separate maintenance inbox was on file. These two copies are the owner and the manager.",
+    rec.test
+      ? "Test copy: fsu9913@gmail.com only. Dave gets a real request, not a unit 105 test."
+      : "Owner copy: fsu9913@gmail.com. Manager copy: davecollins01@gmail.com.",
     "",
     "Set the status the resident will see. There is no comment box.",
     `We're on it: ${origin}/api/maintenance/update?id=${rec.id}&token=${rec.staff_token}&status=on_it`,
@@ -177,7 +178,8 @@ export function staffMessages(env, rec, origin) {
   ].join("\n");
   const subject = `${rec.test ? "TEST · " : ""}Ruby repair · Unit ${rec.unit} · ${cat.en}`;
   const replyTo = rec.reach === "email" ? rec.contact : "";
-  return STAFF.map((to) => ({ kind: "staff", reqId: rec.id, to, subject, text, replyTo }));
+  const toList = rec.test ? ["fsu9913@gmail.com"] : STAFF;
+  return toList.map((to) => ({ kind: "staff", reqId: rec.id, to, subject, text, replyTo }));
 }
 
 export function residentMessage(rec, kind) {
