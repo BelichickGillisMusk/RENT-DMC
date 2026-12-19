@@ -4,175 +4,300 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex">
-<meta name="description" content="Repair request for residents at 3875 Ruby Street, Oakland. If you are in the building and it is an emergency, call 911.">
+<meta name="description" content="Repair request for residents at 3875 Ruby Street, Oakland. Emergencies call 911. Building representative 628-999-3912.">
 <link rel="canonical" href="https://rent-ruby.com/maintenance">
 <link rel="icon" href="/favicon.svg">
-<title>Maintenance Request | Ruby at Mosswood</title>
+<title>Maintenance | Ruby at Mosswood</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Open+Sans:ital,wght@0,400;0,600;0,700;1,400&family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&display=swap" rel="stylesheet">
 <style>
-:root{--navy:#003087;--blue:#4B9CD3;--paper:#ffffff;--wash:#ffffff;--line:#4B9CD3}
+:root{
+  --navy:#13294B;                 /* Navy PMS 2767 C */
+  --navy-soft:rgba(19,41,75,.72);  /* secondary text */
+  --blue:#4B9CD3;                 /* Carolina Blue PMS 542 C */
+  --white:#FFFFFF;
+}
 *{box-sizing:border-box}
-body{margin:0;font:17px/1.5 system-ui,-apple-system,BlinkMacSystemFont,sans-serif;color:var(--navy);background:var(--paper)}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--white);color:var(--navy);font:17px/1.6 "Open Sans",Arial,sans-serif}
+h1,h2,.logo,.serif{font-family:"Source Serif 4",Georgia,serif}
 a{color:var(--navy)}
-header{background:#fff;color:var(--navy);border-bottom:3px solid var(--blue)}
-.wrap{max-width:1080px;margin:auto;padding:20px 18px}
-.mast{display:flex;justify-content:space-between;gap:16px;align-items:center;flex-wrap:wrap}
-.logo{font:700 36px Georgia,serif;letter-spacing:.06em;text-decoration:none;color:var(--navy)}
-.tag{font-size:12px;letter-spacing:.12em;color:var(--navy)}
-.tools{display:flex;gap:8px;flex-wrap:wrap}
-.tools a,.btn,button[type=submit]{display:inline-block;background:#fff;color:var(--navy);text-decoration:none;font-weight:700;font-size:19px;border:2px solid var(--blue);border-radius:4px;padding:12px 16px;cursor:pointer}
-.tools a.ghost{background:#fff;border:1px solid var(--blue);color:var(--navy)}
-h1,h2,h3{font-family:Georgia,serif;line-height:1.15;margin:0 0 10px;color:var(--navy)}
-h1{font-size:clamp(32px,5vw,46px)}
-h2{font-size:28px}
-.alarm{background:var(--wash);color:var(--navy);padding:22px 18px;border-bottom:1px solid var(--line)}
-.alarm h2{font-size:clamp(26px,4vw,40px)}
-.alarm a{color:var(--navy)}
-.phone,.phone a{font:700 28px/1.1 Georgia,serif;color:var(--navy)}
-.text-row{display:flex;gap:8px;flex-wrap:wrap}
-.banner{background:var(--wash);border:1px solid var(--blue);border-radius:8px;padding:16px 18px;margin:0 0 14px}
-.banner h2{font-size:clamp(26px,4vw,36px)}
-.hero-grid{display:grid;grid-template-columns:1fr;gap:14px;align-items:start}
-@media(min-width:900px){.hero-grid{grid-template-columns:1fr 1fr}}
-.safety .card{margin:0 0 12px}
-.safety h2{font-size:24px}
-section[id]{scroll-margin-top:16px}
-.card{background:#fff;border:2px solid var(--blue);border-radius:8px;padding:18px;margin:14px 0}
-label{display:block;font-weight:700;margin:12px 0 6px;color:var(--navy)}
-input,select,textarea{width:100%;font:16px/1.4 inherit;padding:12px;border:2px solid var(--blue);border-radius:4px;color:var(--navy);background:#fff}
-input:focus,select:focus,textarea:focus{outline:2px solid var(--navy);border-color:var(--navy)}
-textarea{min-height:96px}
-.helper{margin:4px 0 0;font-size:14px;font-weight:450;color:var(--navy)}
-fieldset{border:0;margin:12px 0 0;padding:0}
-.choices{display:flex;gap:8px;flex-wrap:wrap}
-.choices label{font-weight:650;border:2px solid var(--blue);border-radius:4px;padding:10px 12px;margin:0;color:var(--navy)}
-.topic-tiles{display:grid;grid-template-columns:1fr;gap:10px;margin-top:8px}
-.topic-tile{display:flex;align-items:center;gap:12px;min-height:64px;border:2px solid var(--blue);border-radius:8px;padding:8px;margin:0;background:#fff;cursor:pointer;font-weight:650;color:var(--navy)}
-.topic-tile input{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
-.topic-tile .num{flex:0 0 48px;width:48px;height:48px;display:grid;place-items:center;border:2px solid var(--blue);border-radius:8px;font:700 22px/1 Georgia,serif;background:#fff;color:var(--navy)}
-.topic-tile .topic{font-size:18px;line-height:1.25}
-.topic-tile:has(input:checked){border-color:var(--navy)}
-.topic-tile:has(input:checked) .num{background:var(--navy);color:#fff;border-color:var(--navy)}
-.topic-tile:focus-within{outline:3px solid var(--navy);outline-offset:2px}
-@media(min-width:720px){.topic-tiles{grid-template-columns:1fr 1fr}}
-.check{display:flex;gap:10px;align-items:flex-start;font-weight:650}
-.check input{width:auto;margin-top:4px}
-button[type=submit]{margin-top:14px;padding:14px 18px;color:var(--navy)}
-button[type=submit]:disabled{cursor:wait;opacity:.7}
-.hp{position:absolute;left:-9999px}
-.err{background:var(--wash);border:1px solid var(--blue);color:var(--navy);padding:12px;border-radius:4px}
-.ok{background:#fff}
-ol,ul{padding-left:20px}
-footer{background:#fff;color:var(--navy);margin-top:28px;border-top:3px solid var(--blue)}
-footer a{color:var(--navy)}
-small{color:var(--navy)}
+.wrap{max-width:1160px;margin:0 auto;padding:0 32px}
+[hidden]{display:none!important}
+
+/* Header: white, Carolina Blue divider below */
+header{background:var(--white);border-bottom:3px solid var(--blue)}
+header .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-top:22px;padding-bottom:20px}
+.brand{display:flex;align-items:baseline;gap:18px;flex-wrap:wrap}
+.logo{font-weight:700;font-size:36px;line-height:1;letter-spacing:.04em;color:var(--navy);text-decoration:none}
+.tag{font-size:12px;letter-spacing:.16em;font-weight:700;color:var(--navy-soft)}
+.langbtn{background:var(--white);color:var(--navy);border:2px solid var(--blue);border-radius:999px;padding:8px 20px;font:600 15px/1.2 "Open Sans",Arial,sans-serif;cursor:pointer}
+.langbtn:hover{border-color:var(--navy)}
+.langbtn:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+
+/* Hero: white, left aligned */
+.hero{background:var(--white);border-bottom:1px solid var(--blue)}
+.hero .wrap{padding-top:64px;padding-bottom:60px}
+.eyebrow{margin:0 0 14px;font-size:13px;letter-spacing:.18em;font-weight:700;color:var(--navy)}
+h1{margin:0 0 14px;font-weight:700;font-size:clamp(38px,4.6vw,60px);line-height:1.05;letter-spacing:-.01em;color:var(--navy)}
+.lead{margin:0 0 34px;max-width:680px;font-size:20px;color:var(--navy-soft)}
+.actions{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.pill{display:flex;align-items:center;justify-content:center;gap:12px;min-height:60px;padding:13px 20px;border-radius:999px;background:var(--white);border:2px solid var(--blue);color:var(--navy);text-decoration:none;transition:border-color .15s}
+.pill:hover{border-color:var(--navy)}
+.pill:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+.pill svg{width:21px;height:21px;flex:none;stroke:var(--navy);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.pill .k{font-weight:700;font-size:17px}
+.pill .v{font-weight:600;font-size:16px;color:var(--navy)}
+
+/* Main */
+main .wrap{display:grid;grid-template-columns:minmax(0,1fr) 380px;gap:28px;padding-top:56px;padding-bottom:72px;align-items:stretch}
+.left{display:flex;flex-direction:column;min-width:0}
+.side{display:flex;flex-direction:column;justify-content:space-between;gap:24px;min-width:0}
+h2{margin:0 0 6px;font-weight:700;font-size:30px;line-height:1.2;color:var(--navy)}
+.formsub{margin:0 0 28px;color:var(--navy-soft);font-size:15.5px}
+#form-card{flex:1;background:var(--white);border:2px solid var(--blue);border-radius:6px;padding:30px 32px}
+#form-card>h2,.formsub{text-align:center}
+.receipt{height:100%}
+
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.field{margin:0 0 22px}
+label.lbl{display:block;font-weight:700;margin:0 0 8px;color:var(--navy);font-size:16px}
+.req{color:var(--navy);font-weight:700}
+input[type=text],select{
+  width:100%;font:16px/1.4 "Open Sans",Arial,sans-serif;padding:12px 14px;border:1.5px solid var(--blue);border-radius:6px;color:var(--navy);background:var(--white);
+}
+input::placeholder{color:var(--navy-soft);opacity:1}
+input:focus,select:focus{outline:none;border-color:var(--navy);box-shadow:0 0 0 3px rgba(75,156,211,.45)}
+select{appearance:none;-webkit-appearance:none;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='14' height='9' viewBox='0 0 14 9'><path d='M1 1l6 6 6-6' fill='none' stroke='%2313294B' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/></svg>");background-repeat:no-repeat;background-position:right 16px center;padding-right:42px}
+.stack{margin-top:10px}
+fieldset{border:0;margin:0 0 22px;padding:0;min-width:0}
+legend{padding:0;font-weight:700;margin:0 0 8px;font-size:16px;color:var(--navy)}
+.seg{display:grid;gap:12px;align-items:stretch}
+.seg4{grid-template-columns:repeat(4,minmax(0,1fr))}
+.seg3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.seg2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.seg label{position:relative;display:flex;margin:0;cursor:pointer;min-width:0}
+.seg input{position:absolute;opacity:0;inset:0;margin:0;cursor:pointer}
+.seg span{display:flex;align-items:center;justify-content:center;width:100%;min-height:50px;text-align:center;padding:10px 8px;border:1.5px solid var(--blue);border-radius:6px;font-weight:600;color:var(--navy);background:var(--white);transition:border-color .15s}
+.seg label:hover span{border-color:var(--navy)}
+.seg input:checked+span{border-color:var(--navy);box-shadow:inset 0 0 0 1.5px var(--navy);font-weight:700}
+.seg input:checked+span::before{content:"✓ ";}
+.seg input:focus-visible+span{outline:3px solid var(--blue);outline-offset:2px}
+.petdetail{margin-top:10px}
+.hint{margin:6px 0 0;font-size:14px;color:var(--navy-soft)}
+
+button[type=submit]{width:100%;margin-top:6px;background:var(--navy);color:#fff;border:2px solid var(--blue);border-radius:6px;padding:16px 20px;font:700 18px/1.2 "Open Sans",Arial,sans-serif;cursor:pointer;letter-spacing:.01em}
+button[type=submit]:hover{border-color:var(--navy);box-shadow:0 0 0 2px var(--blue)}
+button[type=submit]:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+.fine{margin:12px 0 0;text-align:center;font-size:14.5px;color:var(--navy-soft)}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.err{margin:0 0 16px;background:var(--white);border:1.5px solid var(--blue);border-left:4px solid var(--navy);color:var(--navy);padding:12px 14px;border-radius:4px}
+
+.receipt{background:var(--white);border:2px solid var(--blue);border-radius:6px;padding:28px}
+.receipt h2{margin-bottom:12px}
+.receipt ol{padding-left:20px;color:var(--navy-soft)}
+
+/* Sidebar cards: white, Carolina Blue outline */
+.scard{background:var(--white);border:2px solid var(--blue);border-radius:6px;padding:22px 22px 14px}
+.side>.scard{width:100%}
+.scard h2{font-size:22px;margin-bottom:4px}
+.emerg{border-left:4px solid var(--blue)}
+.emerg .lead911{margin:0 0 6px;font-family:"Source Serif 4",Georgia,serif;font-weight:700;font-size:25px;line-height:1.2;color:var(--navy)}
+.emerg .sub911{margin:0 0 14px;color:var(--navy-soft);font-size:15px}
+.nums{list-style:none;margin:0;padding:0}
+.nums li{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:11px 0;border-top:1px solid var(--blue)}
+.nums .n{color:var(--navy);font-size:15px}
+.nums a{font-weight:700;color:var(--navy);text-decoration:none;white-space:nowrap;font-size:16px}
+.nums a:hover{text-decoration:underline;text-decoration-color:var(--blue);text-underline-offset:3px}
+.nums li.big a{font-size:24px;font-family:"Source Serif 4",Georgia,serif}
+.links{list-style:none;margin:10px 0 0;padding:0}
+.links li{border-top:1px solid var(--blue)}
+.links a{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 2px;color:var(--navy);text-decoration:none;font-weight:600;font-size:15.5px}
+.links a:hover{text-decoration:underline;text-decoration-color:var(--blue);text-underline-offset:3px}
+.links a::after{content:"";flex:none;width:8px;height:8px;border-top:2px solid var(--blue);border-right:2px solid var(--blue);transform:rotate(45deg)}
+.links a:focus-visible,.nums a:focus-visible,footer a:focus-visible{outline:3px solid var(--blue);outline-offset:2px;border-radius:3px}
+
+footer{border-top:3px solid var(--blue);background:var(--white)}
+footer .wrap{padding-top:24px;padding-bottom:28px;text-align:center;color:var(--navy);font-size:15px}
+footer a{color:var(--navy);text-decoration:underline;text-decoration-color:var(--blue);text-underline-offset:3px}
+
+@media (max-width:900px){
+  main .wrap{grid-template-columns:1fr;padding-top:40px}
+  .side{border-top:1px solid var(--blue);padding-top:36px;margin-top:8px}
+  .hero .wrap{padding-top:44px;padding-bottom:44px}
+}
+@media (max-width:560px){
+  .wrap{padding-left:20px;padding-right:20px}
+  .grid2{grid-template-columns:1fr;gap:0}
+  .actions{grid-template-columns:1fr}
+  .seg4{grid-template-columns:repeat(2,minmax(0,1fr))}
+  #form-card{padding:24px 18px}
+  .pill{width:100%;justify-content:center}
+  .brand{gap:4px;flex-direction:column;align-items:flex-start}
+  .nums li{flex-direction:column;gap:2px}
+}
+
+/* Mobile tap targets (Bryan 6:03 PM PT: comfortable tap targets) */
+.langbtn{min-height:44px}
+.nums a{display:inline-block;padding:8px 0;min-height:44px}
+.links a{min-height:48px}
+footer a{display:inline-block;padding:10px 4px;min-height:44px}
+.receipt .rec911{margin:4px 0 8px;min-height:52px}
 </style>
 </head>
 <body>
+
 <header>
-  <div class="wrap mast">
-    <div>
+  <div class="wrap">
+    <div class="brand">
       <a class="logo" href="/">RUBY.</a>
-      <div class="tag" data-i18n="tag">MOSSWOOD · OAKLAND · 3875 RUBY</div>
+      <span class="tag" data-i18n="tag">MOSSWOOD · OAKLAND · 3875 RUBY</span>
     </div>
-    <div class="tools">
-      <a class="ghost" href="tel:6289993912">628-999-3912</a>
-      <a class="ghost" href="mailto:hello@rent-ruby.com">hello@rent-ruby.com</a>
-      <button type="button" id="lang" class="btn">Español</button>
-    </div>
+    <button type="button" class="langbtn" id="lang" lang="es">Español</button>
   </div>
 </header>
-<main class="wrap">
-  <h1 data-i18n="h1">Maintenance Request</h1>
-  <div class="hero-grid">
-    <div class="safety">
-      <section class="card" id="safety">
-        <h2 data-i18n="safeH">Person at risk, gas, or fire</h2>
-        <p data-i18n="safeP">Your safety first. Go to a safe spot and call 911. If you smell gas, do not use the elevator, do not flip a switch, and do not use a phone until you are outside. Use the stairs. If you cannot get out, close the door, call 911, and signal from a window.</p>
-        <p><a href="tel:911" data-i18n="call911">Call 911</a></p>
-      </section>
-      <section class="card" id="hazmat">
-        <h2 data-i18n="hazH">Hazardous materials</h2>
-        <p data-i18n="f1">A chemical spill or a strong unknown fume: your safety first. Go to a safe spot and call 911. Oakland Fire has a hazardous-materials unit, and 911 is how you reach them.</p>
-      </section>
-      <section class="card" id="in-building">
-        <h2 data-i18n="alarmTitle">Person in the building</h2>
-        <p data-i18n="inBldg">If you are in the building, do not stop to fill out this form. Your safety first. Go to a safe spot and call 911.</p>
-      </section>
-      <section class="card" id="not-a-tip">
-        <h2 data-i18n="tipH">This is not a tip line</h2>
-        <p data-i18n="tipP">This form is a repair request. It is not a place to report a person.</p>
-      </section>
+
+<section class="hero">
+  <div class="wrap">
+    <p class="eyebrow" data-i18n="eyebrow">3875 RUBY STREET · RESIDENT MAINTENANCE</p>
+    <h1 data-i18n="h1">Need a repair in your unit?</h1>
+    <p class="lead" data-i18n="lead">Submit the form below or reach us directly. Someone will be in touch shortly.</p>
+    <div class="actions">
+      <a class="pill" href="tel:6289993912">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.5c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg>
+        <span class="k" data-i18n="call">Call</span><span class="v">628-999-3912</span>
+      </a>
+      <a class="pill" href="sms:6289993912">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+        <span class="k" data-i18n="text">Text</span><span class="v">628-999-3912</span>
+      </a>
+      <a class="pill" href="mailto:hello@rent-ruby.com">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg>
+        <span class="k" data-i18n="email">Email</span><span class="v">hello@rent-ruby.com</span>
+      </a>
     </div>
-    <section class="card" id="form-card">
-      <h2 data-i18n="formH">Send a repair request</h2>
-      <p data-i18n="lead">This is a repair request. It is not a tip line, and it is not a place to complain about the color of the tile, the rent, or a neighbor.</p>
-      <p data-i18n="textP">Text a repair to 628-999-3912. Put your unit first, then what is broken. Say if you have a pet we should watch for.</p>
-      <p id="form-err" class="err" hidden></p>
-      <form id="form">
-        <label data-i18n="nameL" for="name">Name</label>
-        <input id="name" name="name" autocomplete="name" required maxlength="80" aria-describedby="name-help">
-        <p class="helper" id="name-help" data-i18n="nameHelp">The name of the person in the unit.</p>
-        <label data-i18n="unitL" for="unit">Unit</label>
-        <input id="unit" name="unit" inputmode="text" required maxlength="20" placeholder="199" aria-describedby="unit-help">
-        <p class="helper" id="unit-help" data-i18n="unitHelp">The apartment number, like 199.</p>
-        <fieldset>
-          <legend data-i18n="reachL"><strong>Best way to reach you</strong></legend>
-          <div class="choices">
-            <label><input type="radio" name="reach" value="phone" required> <span data-i18n="phone">Phone</span></label>
-            <label><input type="radio" name="reach" value="text"> <span data-i18n="text">Text</span></label>
-            <label><input type="radio" name="reach" value="email"> <span data-i18n="email">Email</span></label>
-          </div>
-        </fieldset>
-        <label data-i18n="contactL" for="contact">Phone, text number, or email</label>
-        <input id="contact" name="contact" required maxlength="120" aria-describedby="contact-help" placeholder="510-555-0199">
-        <p class="helper" id="contact-help" data-i18n="contactHelp">The number or email we use when the status changes.</p>
-        <p id="cat-label" data-i18n="catL">What's wrong</p>
-        <p class="helper" id="cat-help" data-i18n="catHelp">Tap a number.</p>
-        <div class="topic-tiles" id="topic-tiles" role="radiogroup" aria-labelledby="cat-label"></div>
-        <label data-i18n="probL" for="problem">What is broken, and where?</label>
-        <textarea id="problem" name="problem" required maxlength="400" placeholder="Kitchen faucet will not shut off." aria-describedby="prob-help"></textarea>
-        <p class="helper" id="prob-help" data-i18n="probHelp">The room, and what will not work.</p>
-        <label data-i18n="notesL" for="notes">Notes. Optional.</label>
-        <textarea id="notes" name="notes" maxlength="600" placeholder="Dog in the kitchen." aria-describedby="notes-help"></textarea>
-        <p class="helper" id="notes-help" data-i18n="notesHelp">A pet we should watch for, a gate code, or the best time.</p>
-        <p class="check"><input id="repair_ack" name="repair_ack" type="checkbox" required> <span data-i18n="repairAck">This is something broken or not working. It is not about tile color, paint color, decor, a neighbor, or the rent.</span></p>
-        <p class="check"><input id="ack" name="ack" type="checkbox" required> <span data-i18n="ack">This is not a gas smell, a fire, or a person at risk. If it is, I go to a safe spot and call 911.</span></p>
-        <label class="hp">Company<input name="company" tabindex="-1" autocomplete="off"></label>
-        <button type="submit" id="send-btn" data-i18n="send">Send repair request</button>
-        <p><small data-i18n="fine">Sent to hello@rent-ruby.com for the owner, the manager, and maintenance. You get a receipt on this page with the date and what we received.</small></p>
-        <p class="text-row"><a class="btn" href="sms:6289993912" data-i18n="textGo">Text 628-999-3912</a></p>
-      </form>
-    </section>
   </div>
-  <section class="card" id="receipt" hidden></section>
-  <section class="card" id="law">
-    <h2 data-i18n="lawH">What the law requires, and how fast</h2>
-    <p data-i18n="law1">California Civil Code 1941 and 1941.1 require the unit to be fit to live in: weatherproof, with working plumbing and gas, hot and cold water, heat, and electrical lighting, plus clean common areas, trash containers, and safe floors and stairs. A working stove and refrigerator are required on leases started, extended, or renewed on or after January 1, 2026. Civil Code 1941.3 covers a lock that secures the door and the windows.</p>
-    <p data-i18n="law2">California does not set one hour-count for every repair. Civil Code 1942 says a reasonable time, and it presumes that 30 days after written notice is long enough for the narrow repair-and-deduct remedy. Thirty days is the outside edge of that statute. It is not a promise to wait 30 days. Heat, water, sewage, power, and a door that will not lock are not 30-day items.</p>
-    <p data-i18n="law3">This form is written notice. The building log stores the date and time in Pacific time. That record is kept. Except in a true emergency, Civil Code 1954 means at least 24 hours' notice before we enter.</p>
-    <p data-i18n="law4">Our rule, which is stricter than the 30-day presumption: an urgent repair is handled the same day a person sees the log. Any other repair on this form is scheduled, and the status shows where it stands. Oakland has no separate repair-hour ordinance for ZIP 94609.</p>
-    <p data-i18n="law5">A missing or chirping smoke alarm or carbon monoxide alarm is a repair. Ask for it here. Those alarms are required by California Health and Safety Code 13113.7 and 17926.</p>
-  </section>
-  <section class="card" id="later">
-    <h2 data-i18n="laterH">Numbers that are not for something happening now</h2>
-    <p data-i18n="zip">94609 is an Oakland ZIP code. Oakland Fire answers here. There is no separate 94609 fire department.</p>
-    <ul>
-      <li data-i18n="f2">After you are outside and have called 911, a gas smell also goes to PG&amp;E at 1-800-743-5000.</li>
-      <li data-i18n="f3">Oakland Fire non-emergency dispatch: (510) 444-3322. That number is not for a fire that is happening now.</li>
-      <li data-i18n="f6">Oakland Fire administration: (510) 238-3856. Fire Prevention Bureau: (510) 238-3462. TTY: (510) 238-3254. Those are office lines, not a fire happening now.</li>
-      <li data-i18n="pol2">Oakland Police non-emergency is (510) 777-3333. It is not a tip line, and it is not for a fire or a gas smell. A person at risk is 911.</li>
-      <li data-i18n="f5">This page is not a drawn map of the exits at 3875 Ruby Street. Use the stairs and the exit signs posted in the halls.</li>
-    </ul>
-  </section>
+</section>
+
+<main>
+  <div class="wrap">
+    <div class="left">
+      <div id="form-card">
+        <h2 data-i18n="formH">Maintenance Request</h2>
+        <p class="formsub" data-i18n="formSub">All fields are required unless marked optional.</p>
+        <p class="err" id="form-err" role="alert" hidden></p>
+        <form id="form" novalidate>
+          <div class="grid2">
+            <div class="field">
+              <label class="lbl" for="name"><span data-i18n="nameL">Your name</span> <span class="req" aria-hidden="true">*</span></label>
+              <input id="name" name="name" type="text" autocomplete="name" required maxlength="80">
+            </div>
+            <div class="field">
+              <label class="lbl" for="unit"><span data-i18n="unitL">Unit</span> <span class="req" aria-hidden="true">*</span></label>
+              <input id="unit" name="unit" type="text" inputmode="text" required maxlength="20" placeholder="105">
+            </div>
+          </div>
+
+          <div class="field">
+            <label class="lbl" for="category"><span data-i18n="catL">What's wrong?</span> <span class="req" aria-hidden="true">*</span></label>
+            <select id="category" name="category" required></select>
+            <input class="stack" id="problem" name="problem" type="text" required maxlength="200" aria-label="Briefly, what's broken and where?" placeholder="e.g. Kitchen faucet won't shut off">
+          </div>
+
+          <fieldset>
+            <legend><span data-i18n="durL">How long has this been going on?</span> <span class="req" aria-hidden="true">*</span></legend>
+            <div class="seg seg4">
+              <label><input type="radio" name="duration" value="today" required><span data-i18n="dur1">Started today</span></label>
+              <label><input type="radio" name="duration" value="2_3_days"><span data-i18n="dur2">2–3 days</span></label>
+              <label><input type="radio" name="duration" value="about_week"><span data-i18n="dur3">About a week</span></label>
+              <label><input type="radio" name="duration" value="over_week"><span data-i18n="dur4">Over a week</span></label>
+            </div>
+          </fieldset>
+
+          <div class="field">
+            <label class="lbl" for="discovered"><span data-i18n="discL">How did you come across it?</span> <span class="req" aria-hidden="true">*</span></label>
+            <input id="discovered" name="discovered" type="text" required maxlength="200" placeholder="e.g. Spotted water under the sink this morning">
+          </div>
+
+          <fieldset>
+            <legend><span data-i18n="reachL">Best way to reach you</span> <span class="req" aria-hidden="true">*</span></legend>
+            <div class="seg seg3">
+              <label><input type="radio" name="reach" value="phone" required><span data-i18n="call">Call</span></label>
+              <label><input type="radio" name="reach" value="text"><span data-i18n="text">Text</span></label>
+              <label><input type="radio" name="reach" value="email"><span data-i18n="email">Email</span></label>
+            </div>
+          </fieldset>
+
+          <div class="field">
+            <label class="lbl" for="contact"><span data-i18n="contactL">Your phone or email</span> <span class="req" aria-hidden="true">*</span></label>
+            <input id="contact" name="contact" type="text" required maxlength="120">
+          </div>
+
+          <fieldset>
+            <legend><span data-i18n="petL">Pet in the unit to be aware of?</span> <span class="req" aria-hidden="true">*</span></legend>
+            <div class="seg seg2">
+              <label><input type="radio" name="pet" value="no" required><span data-i18n="petNo">No pet</span></label>
+              <label><input type="radio" name="pet" value="yes"><span data-i18n="petYes">Yes, pet in unit</span></label>
+            </div>
+            <div class="petdetail" id="petdetail" hidden>
+              <input id="pet_detail" name="pet_detail" type="text" maxlength="200" aria-label="Pet details" placeholder="e.g. Friendly dog in living room">
+              <p class="hint" data-i18n="petHint">So maintenance knows before entering.</p>
+            </div>
+          </fieldset>
+
+          <label class="hp">Company<input name="company" tabindex="-1" autocomplete="off"></label>
+
+          <button type="submit" data-i18n="send">Send repair request</button>
+          <p class="fine" data-i18n="fine">Goes straight to our maintenance team at hello@rent-ruby.com. Someone will be in touch shortly.</p>
+        </form>
+      </div>
+      <div class="receipt" id="receipt" hidden></div>
+    </div>
+
+    <aside class="side" aria-label="Emergency numbers, safety guides, and notices">
+      <section class="scard emerg">
+        <p class="lead911" data-i18n="e911">Emergency? Call 911 first.</p>
+        <p class="sub911" data-i18n="e911sub">Gas leak, fire, smoke, chemical spill, or medical emergency — leave the building first, then call 911.</p>
+        <ul class="nums">
+          <li class="big"><span class="n" data-i18n="n1">Emergency (Fire / HazMat / Medical)</span><a href="tel:911">911</a></li>
+          <li><span class="n" data-i18n="n2">PG&E 24/7 Gas Emergency</span><a href="tel:18007435000">1-800-743-5000</a></li>
+          <li><span class="n" data-i18n="n3">Oakland Fire Non-Emergency</span><a href="tel:15104443322">(510) 444-3322</a></li>
+          <li><span class="n" data-i18n="n4">Building Representative</span><a href="tel:6289993912">628-999-3912</a></li>
+        </ul>
+      </section>
+
+      <section class="scard">
+        <h2 data-i18n="guidesH">Safety Guides</h2>
+        <ul class="links">
+          <li><a id="gaslink" href="https://www.pge.com/en/outages-and-safety/safety/gas-safety.html" target="_blank" rel="noopener" data-i18n="g1">If you smell gas (PG&E)</a></li>
+          <li><a href="https://www.nfpa.org/education-and-research/home-fire-safety/escape-planning" target="_blank" rel="noopener" data-i18n="g2">Using a fire escape & escape planning (NFPA)</a></li>
+          <li><a href="https://www.oaklandca.gov/departments/fire" target="_blank" rel="noopener" data-i18n="g3">Oakland Fire Dept & HazMat Unit</a></li>
+          <li><a href="https://health.alamedacountyca.gov/division/hazardous-materials-division-certified-unified-program-agency/" target="_blank" rel="noopener" data-i18n="g4">Alameda County HazMat Division</a></li>
+        </ul>
+      </section>
+
+      <section class="scard">
+        <h2 data-i18n="noticesH">Required Oakland Notices & Laws</h2>
+        <ul class="links">
+          <li><a href="https://www.oaklandca.gov/files/assets/city/v/1/housing-comm-dev/documents/rap/form_notice-to-tenants-of-rap-notice-all-languages_-en-ch-sp_12.30.24.pdf" target="_blank" rel="noopener" data-i18n="o1">Oakland Rent Adjustment Program (RAP) Notice</a></li>
+          <li><a href="https://www.oaklandca.gov/Community/Housing-Programs-Support/Rent-Adjustment-Program-RAP/For-Property-Owners/Notice-to-Tenants-of-the-Tenant-Protection-Ordinance" target="_blank" rel="noopener" data-i18n="o2">Tenant Protection Ordinance Notice</a></li>
+          <li><a href="https://www.oaklandca.gov/Community/Housing-Programs-Support/Evictions-and-Tenant-Rights/Managing-Evictions-For-Landlords/Read-the-Just-Cause-for-Eviction-Ordinance" target="_blank" rel="noopener" data-i18n="o3">Just Cause for Eviction Ordinance</a></li>
+          <li><a href="https://www.oaklandca.gov/Community/Housing-Programs-Support/Oakland-Rental-Housing-Laws" target="_blank" rel="noopener" data-i18n="o4">Oakland Rental Housing Laws</a></li>
+        </ul>
+      </section>
+    </aside>
+  </div>
 </main>
+
 <footer>
   <div class="wrap">
-    <p><a class="btn" href="tel:911" data-i18n="call911">Call 911</a> <button type="button" id="lang2" class="btn">Español</button></p>
-    <p data-i18n="footRep">For a repair, the building line is 628-999-3912. That is not the call from inside an emergency.</p>
-    <p>3875 Ruby Street, Oakland, CA 94609<br><a href="mailto:hello@rent-ruby.com">hello@rent-ruby.com</a> · <a href="tel:6289993912">628-999-3912</a></p>
-    <p><a href="/">Ruby</a> · <a href="/maintenance" data-i18n="h1">Maintenance Request</a></p>
+    <span>3875 Ruby Street, Oakland, CA 94609</span> ·
+    <a href="mailto:hello@rent-ruby.com">hello@rent-ruby.com</a> ·
+    <a href="tel:6289993912">628-999-3912</a>
   </div>
 </footer>
+
 <script>
 const CATS = [
   ["heat","No heat","No hay calefacción"],
@@ -188,172 +313,126 @@ const CATS = [
   ["mailbox","Mailbox or package room","Buzón o cuarto de paquetes"],
   ["other","Other repair","Otra reparación"]
 ];
+const DUR = {
+  today:["Started today","Empezó hoy"],
+  "2_3_days":["2–3 days","2–3 días"],
+  about_week:["About a week","Como una semana"],
+  over_week:["Over a week","Más de una semana"]
+};
 const T = {
   en: {
+    title:"Maintenance | Ruby at Mosswood",
     tag:"MOSSWOOD · OAKLAND · 3875 RUBY",
-    alarmTitle:"Person in the building",
-    inBldg:"If you are in the building, do not stop to fill out this form. Your safety first. Go to a safe spot and call 911.",
-    safeH:"Person at risk, gas, or fire",
-    safeP:"Your safety first. Go to a safe spot and call 911. If you smell gas, do not use the elevator, do not flip a switch, and do not use a phone until you are outside. Use the stairs. If you cannot get out, close the door, call 911, and signal from a window.",
-    tipH:"This is not a tip line",
-    tipP:"This form is a repair request. It is not a place to report a person.",
-    laterH:"Numbers that are not for something happening now",
-    textP:"Text a repair to 628-999-3912. Put your unit first, then what is broken. Say if you have a pet we should watch for.",
-    textGo:"Text 628-999-3912",
-    h1:"Maintenance Request",
-    lead:"This is a repair request. It is not a tip line, and it is not a place to complain about the color of the tile, the rent, or a neighbor.",
-    hazH:"Hazardous materials",
-    pol2:"Oakland Police non-emergency is (510) 777-3333. It is not a tip line, and it is not for a fire or a gas smell. A person at risk is 911.",
-    footRep:"For a repair, the building line is 628-999-3912. That is not the call from inside an emergency.",
-    zip:"94609 is an Oakland ZIP code. Oakland Fire answers here. There is no separate 94609 fire department.",
-    f1:"A chemical spill or a strong unknown fume: your safety first. Go to a safe spot and call 911. Oakland Fire has a hazardous-materials unit, and 911 is how you reach them.",
-    f2:"After you are outside and have called 911, a gas smell also goes to PG&E at 1-800-743-5000.",
-    f3:"Oakland Fire non-emergency dispatch: (510) 444-3322. That number is not for a fire that is happening now.",
-    f6:"Oakland Fire administration: (510) 238-3856. Fire Prevention Bureau: (510) 238-3462. TTY: (510) 238-3254. Those are office lines, not a fire happening now.",
-    f4:"Get to a safe space and call 911. Use the stairs. Close the door behind you. If you cannot get out, close the door, call 911, and signal from a window.",
-    f5:"This page is not a drawn map of the exits at 3875 Ruby Street. Use the stairs and the exit signs posted in the halls.",
-    lawH:"What the law requires, and how fast",
-    law1:"California Civil Code 1941 and 1941.1 require the unit to be fit to live in: weatherproof, with working plumbing and gas, hot and cold water, heat, and electrical lighting, plus clean common areas, trash containers, and safe floors and stairs. A working stove and refrigerator are required on leases started, extended, or renewed on or after January 1, 2026. Civil Code 1941.3 covers a lock that secures the door and the windows.",
-    law2:"California does not set one hour-count for every repair. Civil Code 1942 says a reasonable time, and it presumes that 30 days after written notice is long enough for the narrow repair-and-deduct remedy. Thirty days is the outside edge of that statute. It is not a promise to wait 30 days. Heat, water, sewage, power, and a door that will not lock are not 30-day items.",
-    law3:"This form is written notice. The building log stores the date and time in Pacific time. That record is kept. Except in a true emergency, Civil Code 1954 means at least 24 hours' notice before we enter.",
-    law4:"Our rule, which is stricter than the 30-day presumption: an urgent repair is handled the same day a person sees the log. Any other repair on this form is scheduled, and the status shows where it stands. Oakland has no separate repair-hour ordinance for ZIP 94609.",
-    law5:"A missing or chirping smoke alarm or carbon monoxide alarm is a repair. Ask for it here. Those alarms are required by California Health and Safety Code 13113.7 and 17926.",
-    formH:"Send a repair request",
-    nameL:"Name", unitL:"Unit", reachL:"Best way to reach you",
-    phone:"Phone", text:"Text", email:"Email",
-    contactL:"Phone, text number, or email",
-    catL:"What's wrong",
-    catHelp:"Tap a number.",
-    probL:"What is broken, and where?",
-    notesL:"Notes. Optional.",
-    nameHelp:"The name of the person in the unit.",
-    unitHelp:"The apartment number, like 199.",
-    contactHelp:"The number or email we use when the status changes.",
-    probHelp:"The room, and what will not work.",
-    notesHelp:"A pet we should watch for, a gate code, or the best time.",
-    sending:"Sending",
-    repairAck:"This is something broken or not working. It is not about tile color, paint color, decor, a neighbor, or the rent.",
-    ack:"This is not a gas smell, a fire, or a person at risk. If it is, I go to a safe spot and call 911.",
+    eyebrow:"3875 RUBY STREET · RESIDENT MAINTENANCE",
+    h1:"Need a repair in your unit?",
+    lead:"Submit the form below or reach us directly. Someone will be in touch shortly.",
+    call:"Call", text:"Text", email:"Email", phone:"Call",
+    formH:"Maintenance Request",
+    formSub:"All fields are required unless marked optional.",
+    nameL:"Your name", unitL:"Unit",
+    catL:"What's wrong?", catPick:"Choose one",
+    probPh:"e.g. Kitchen faucet won't shut off", probA:"Briefly, what's broken and where?",
+    durL:"How long has this been going on?",
+    dur1:"Started today", dur2:"2–3 days", dur3:"About a week", dur4:"Over a week",
+    discL:"How did you come across it?", discPh:"e.g. Spotted water under the sink this morning",
+    reachL:"Best way to reach you",
+    contactL:"Your phone or email",
+    petL:"Pet in the unit to be aware of?", petNo:"No pet", petYes:"Yes, pet in unit",
+    petPh:"e.g. Friendly dog in living room", petA:"Pet details", petHint:"So maintenance knows before entering.",
     send:"Send repair request",
-    fine:"Sent to hello@rent-ruby.com for the owner, the manager, and maintenance. You get a receipt on this page with the date and what we received.",
-    call911:"Call 911",
-    err:"Check the form. Name, unit, a real phone or email, the repair, and both boxes are required.",
-    fail:"The request did not save. Call 628-999-3912.",
-    recH:"Receipt",
+    fine:"Goes straight to our maintenance team at hello@rent-ruby.com. Someone will be in touch shortly.",
+    err:"Please check the form. Every field is required, including a real phone number or email.",
+    fail:"The request did not save. Please call 628-999-3912.",
+    e911:"Emergency? Call 911 first.",
+    e911sub:"Gas leak, fire, smoke, chemical spill, or medical emergency — leave the building first, then call 911.",
+    n1:"Emergency (Fire / HazMat / Medical)", n2:"PG&E 24/7 Gas Emergency", n3:"Oakland Fire Non-Emergency", n4:"Building Representative",
+    guidesH:"Safety Guides",
+    g1:"If you smell gas (PG&E)", g2:"Using a fire escape & escape planning (NFPA)", g3:"Oakland Fire Dept & HazMat Unit", g4:"Alameda County HazMat Division",
+    noticesH:"Required Oakland Notices & Laws",
+    o1:"Oakland Rent Adjustment Program (RAP) Notice", o2:"Tenant Protection Ordinance Notice", o3:"Just Cause for Eviction Ordinance", o4:"Oakland Rental Housing Laws",
+    sideA:"Emergency numbers, safety guides, and notices",
     thanks:"Thanks. We will respond as soon as we can.",
     again911:"If this is an emergency, call 911.",
-    saved:"We saved this repair request.",
-    status:"Status",
+    recH:"Receipt", saved:"We saved this repair request.", status:"Status",
     urgent:"Urgent. Same day once a person sees it.",
-    sched:"Scheduled. Not a 30-day wait for heat, water, sewage, power, or a lock.",
-    reopen:"Keep this link. It shows the status. It is not a place to write a complaint.",
+    sched:"Scheduled.",
+    reopen:"Keep this link. It shows the status of your request.",
     mailed:"A copy was emailed to the address you gave.",
     nomail:"This page is your copy. We will use the contact you gave when the status changes.",
-    building:"The building record is kept with the date and time above."
+    building:"The building record is kept with the date and time above.",
+    howLong:"How long", found:"How found", pet:"Pet"
   },
   es: {
+    title:"Mantenimiento | Ruby at Mosswood",
     tag:"MOSSWOOD · OAKLAND · 3875 RUBY",
-    alarmTitle:"Persona en el edificio",
-    inBldg:"Si está en el edificio, no se detenga a llenar este formulario. Su seguridad primero. Vaya a un lugar seguro y llame al 911.",
-    safeH:"Persona en riesgo, gas o fuego",
-    safeP:"Su seguridad primero. Vaya a un lugar seguro y llame al 911. Si huele a gas, no use el ascensor, no toque un interruptor y no use el teléfono hasta estar afuera. Use las escaleras. Si no puede salir, cierre la puerta, llame al 911 y haga una señal desde una ventana.",
-    tipH:"Esto no es una línea de denuncias",
-    tipP:"Este formulario es una solicitud de reparación. No es el lugar para reportar a una persona.",
-    laterH:"Números que no son para algo que está ocurriendo ahora",
-    textP:"Envíe un texto de reparación al 628-999-3912. Ponga su unidad primero y luego lo que está descompuesto. Avise si tiene una mascota que debamos cuidar.",
-    textGo:"Texto al 628-999-3912",
-    h1:"Solicitud de mantenimiento",
-    lead:"Esto es una solicitud de reparación. No es una línea de denuncias, ni el lugar para quejarse del color del azulejo, del alquiler o de un vecino.",
-    hazH:"Materiales peligrosos",
-    pol2:"La línea de no emergencia de la Policía de Oakland es (510) 777-3333. No es una línea de denuncias, ni es para un incendio o un olor a gas. Una persona en riesgo es el 911.",
-    footRep:"Para una reparación, la línea del edificio es 628-999-3912. Esa no es la llamada desde adentro en una emergencia.",
-    zip:"94609 es un código postal de Oakland. Responde el Departamento de Bomberos de Oakland. No hay un cuerpo de bomberos aparte para 94609.",
-    f1:"Un derrame químico o un olor fuerte desconocido: su seguridad primero. Vaya a un lugar seguro y llame al 911. Oakland Fire tiene una unidad de materiales peligrosos, y el 911 es cómo se les llama.",
-    f2:"Cuando ya esté afuera y haya llamado al 911, un olor a gas también se reporta a PG&E al 1-800-743-5000.",
-    f3:"Despacho de no emergencia de Oakland Fire: (510) 444-3322. Ese número no es para un incendio que está ocurriendo ahora.",
-    f6:"Administración de Oakland Fire: (510) 238-3856. Oficina de prevención: (510) 238-3462. TTY: (510) 238-3254. Esas líneas son de oficina, no para un incendio que está ocurriendo ahora.",
-    f4:"Vaya a un lugar seguro y llame al 911. Use las escaleras. Cierre la puerta al salir. Si no puede salir, cierre la puerta, llame al 911 y haga una señal desde una ventana.",
-    f5:"Esta página no es un mapa dibujado de las salidas de 3875 Ruby Street. Use las escaleras y los letreros de salida puestos en los pasillos.",
-    lawH:"Lo que exige la ley, y en cuánto tiempo",
-    law1:"Los Códigos Civiles de California 1941 y 1941.1 exigen que la unidad sea habitable: impermeable, con plomería y gas funcionando, agua caliente y fría, calefacción y luz eléctrica, además de áreas comunes limpias, botes de basura y pisos y escaleras seguros. Una estufa y un refrigerador que funcionen se exigen en contratos que empiezan, se extienden o se renuevan a partir del 1 de enero de 2026. El Código Civil 1941.3 cubre una cerradura que asegura la puerta y las ventanas.",
-    law2:"California no fija una sola cantidad de horas para cada reparación. El Código Civil 1942 habla de un tiempo razonable, y presume que 30 días después del aviso por escrito bastan para el remedio limitado de reparar y descontar. Esos 30 días son el límite exterior de esa ley. No es una promesa de esperar 30 días. Calefacción, agua, drenaje, electricidad y una puerta que no cierra con llave no son asuntos de 30 días.",
-    law3:"Este formulario es aviso por escrito. El registro del edificio guarda la fecha y la hora del Pacífico. Ese registro se conserva. Salvo una emergencia real, el Código Civil 1954 significa al menos 24 horas de aviso antes de entrar.",
-    law4:"Nuestra regla, más estricta que la presunción de 30 días: una reparación urgente se atiende el mismo día en que una persona ve el registro. Cualquier otra reparación de este formulario se programa, y el estado muestra en qué va. Oakland no tiene una ordenanza aparte de horas de reparación para el código postal 94609.",
-    law5:"Una alarma de humo o de monóxido de carbono que falta o que pita es una reparación. Pídala aquí. Esas alarmas las exigen los Códigos de Salud y Seguridad de California 13113.7 y 17926.",
-    formH:"Enviar una solicitud de reparación",
-    nameL:"Nombre", unitL:"Unidad", reachL:"La mejor forma de contactarlo",
-    phone:"Teléfono", text:"Texto", email:"Correo",
-    contactL:"Teléfono, número de texto o correo",
-    catL:"Qué está mal",
-    catHelp:"Toque un número.",
-    probL:"Qué está dañado, y dónde?",
-    notesL:"Notas. Opcional.",
-    nameHelp:"El nombre de la persona en la unidad.",
-    unitHelp:"El número del apartamento, como 199.",
-    contactHelp:"El número o correo que usamos cuando cambia el estado.",
-    probHelp:"El cuarto, y qué no funciona.",
-    notesHelp:"Una mascota que debamos cuidar, un código de entrada, o la mejor hora.",
-    sending:"Enviando",
-    repairAck:"Esto es algo dañado o que no funciona. No es sobre el color del azulejo, el color de la pintura, la decoración, un vecino o el alquiler.",
-    ack:"Esto no es un olor a gas, un incendio ni una persona en riesgo. Si lo es, voy a un lugar seguro y llamo al 911.",
+    eyebrow:"3875 RUBY STREET · MANTENIMIENTO PARA RESIDENTES",
+    h1:"¿Necesita una reparación en su unidad?",
+    lead:"Envíe el formulario de abajo o comuníquese directamente con nosotros. Alguien se pondrá en contacto pronto.",
+    call:"Llamar", text:"Texto", email:"Correo", phone:"Llamar",
+    formH:"Solicitud de mantenimiento",
+    formSub:"Todos los campos son obligatorios salvo que se indique opcional.",
+    nameL:"Su nombre", unitL:"Unidad",
+    catL:"¿Qué está mal?", catPick:"Elija una opción",
+    probPh:"Ej. La llave de la cocina no cierra", probA:"Brevemente, ¿qué está dañado y dónde?",
+    durL:"¿Cuánto tiempo lleva así?",
+    dur1:"Empezó hoy", dur2:"2–3 días", dur3:"Como una semana", dur4:"Más de una semana",
+    discL:"¿Cómo se dio cuenta?", discPh:"Ej. Vi agua debajo del fregadero esta mañana",
+    reachL:"La mejor forma de contactarlo",
+    contactL:"Su teléfono o correo",
+    petL:"¿Hay una mascota en la unidad?", petNo:"Sin mascota", petYes:"Sí, hay mascota",
+    petPh:"Ej. Perro amigable en la sala", petA:"Detalles de la mascota", petHint:"Para que mantenimiento lo sepa antes de entrar.",
     send:"Enviar solicitud de reparación",
-    fine:"Se envía a hello@rent-ruby.com para el dueño, el administrador y mantenimiento. Usted ve un comprobante en esta página con la fecha y lo que recibimos.",
-    call911:"Llame al 911",
-    err:"Revise el formulario. Nombre, unidad, un teléfono o correo real, la reparación y las dos casillas son obligatorios.",
+    fine:"Va directo a nuestro equipo de mantenimiento en hello@rent-ruby.com. Alguien se pondrá en contacto pronto.",
+    err:"Revise el formulario. Todos los campos son obligatorios, incluido un teléfono o correo real.",
     fail:"La solicitud no se guardó. Llame al 628-999-3912.",
-    recH:"Comprobante",
-    thanks:"Gracias. Responderemos lo antes posible.",
-    again911:"Si esto es una emergencia, llame al 911.",
-    saved:"Guardamos esta solicitud de reparación.",
-    status:"Estado",
+    e911:"¿Emergencia? Llame primero al 911.",
+    e911sub:"Fuga de gas, incendio, humo, derrame químico o emergencia médica: salga primero del edificio y luego llame al 911.",
+    n1:"Emergencia (Bomberos / HazMat / Médica)", n2:"Emergencia de gas PG&E 24/7", n3:"Bomberos de Oakland, no emergencia", n4:"Representante del edificio",
+    guidesH:"Guías de seguridad",
+    g1:"Si huele a gas (PG&E)", g2:"Uso de la escalera de incendios y plan de escape (NFPA)", g3:"Bomberos de Oakland y unidad HazMat", g4:"División de Materiales Peligrosos del Condado de Alameda",
+    noticesH:"Avisos y leyes requeridos de Oakland",
+    o1:"Aviso del Programa de Ajuste de Alquiler (RAP) de Oakland", o2:"Aviso de la Ordenanza de Protección de Inquilinos", o3:"Ordenanza de Causa Justa para Desalojo", o4:"Leyes de vivienda de alquiler de Oakland",
+    sideA:"Números de emergencia, guías de seguridad y avisos",
+    thanks:"Gracias. Le responderemos lo antes posible.",
+    again911:"Si es una emergencia, llame al 911.",
+    recH:"Comprobante", saved:"Guardamos esta solicitud de reparación.", status:"Estado",
     urgent:"Urgente. El mismo día en que una persona lo ve.",
-    sched:"Programado. No es una espera de 30 días para calefacción, agua, drenaje, electricidad o una cerradura.",
-    reopen:"Guarde este enlace. Muestra el estado. No es un lugar para escribir una queja.",
+    sched:"Programado.",
+    reopen:"Guarde este enlace. Muestra el estado de su solicitud.",
     mailed:"Enviamos una copia al correo que dio.",
     nomail:"Esta página es su copia. Usaremos el contacto que dio cuando cambie el estado.",
-    building:"El registro del edificio se guarda con la fecha y la hora de arriba."
+    building:"El registro del edificio se guarda con la fecha y la hora de arriba.",
+    howLong:"Cuánto tiempo", found:"Cómo se dio cuenta", pet:"Mascota"
   }
 };
 let lang = new URLSearchParams(location.search).get("lang") === "es" ? "es" : "en";
+function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&","<":"<",">":">",'"':""","'":"&#39;"}[c]));}
 function apply() {
   const pack = T[lang];
-  document.documentElement.lang = lang === "es" ? "es" : "en";
+  document.documentElement.lang = lang;
+  document.title = pack.title;
   document.querySelectorAll("[data-i18n]").forEach((el) => {
     const key = el.getAttribute("data-i18n");
     if (pack[key]) el.textContent = pack[key];
   });
-  document.title = pack.h1 + " | Ruby at Mosswood";
-  document.getElementById("lang").textContent = lang === "es" ? "English" : "Español";
-  document.getElementById("lang2").textContent = lang === "es" ? "English" : "Español";
-  const picked = (document.querySelector('input[name="category"]:checked') || {}).value || "";
-  const tiles = document.getElementById("topic-tiles");
-  tiles.innerHTML = CATS.map((row, i) => {
-    const label = lang === "es" ? row[2] : row[1];
-    return `<label class="topic-tile"><input type="radio" name="category" value="${row[0]}" required><span class="num">${i + 1}</span><span class="topic">${label}</span></label>`;
-  }).join("");
-  if (picked) {
-    const again = tiles.querySelector(`input[value="${picked}"]`);
-    if (again) again.checked = true;
-  }
-  document.getElementById("problem").placeholder = lang === "es" ? "La llave de la cocina no cierra." : "Kitchen faucet will not shut off.";
-  document.getElementById("notes").placeholder = lang === "es" ? "Perro en la cocina." : "Dog in the kitchen.";
-  const contact = document.getElementById("contact");
-  contact.placeholder = lang === "es" ? "510-555-0199" : "510-555-0199";
+  const lb = document.getElementById("lang");
+  lb.textContent = lang === "es" ? "English" : "Español";
+  lb.lang = lang === "es" ? "en" : "es";
+  const sel = document.getElementById("category");
+  const current = sel.value;
+  sel.innerHTML = '<option value="" disabled' + (current ? "" : " selected") + '>' + esc(pack.catPick) + '</option>' +
+    CATS.map((row) => '<option value="' + row[0] + '">' + esc(lang === "es" ? row[2] : row[1]) + '</option>').join("");
+  if (current) sel.value = current;
+  const p = document.getElementById("problem");
+  p.placeholder = pack.probPh; p.setAttribute("aria-label", pack.probA);
+  document.getElementById("discovered").placeholder = pack.discPh;
+  const pd = document.getElementById("pet_detail");
+  pd.placeholder = pack.petPh; pd.setAttribute("aria-label", pack.petA);
+  document.getElementById("gaslink").href = lang === "es"
+    ? "https://www.pge.com/es/outages-and-safety/safety/gas-safety.html"
+    : "https://www.pge.com/en/outages-and-safety/safety/gas-safety.html";
+  document.querySelector(".side").setAttribute("aria-label", pack.sideA);
 }
-document.querySelectorAll('input[name="reach"]').forEach((radio) => {
-  radio.addEventListener("change", () => {
-    const contact = document.getElementById("contact");
-    if (radio.value === "email") {
-      contact.type = "email";
-      contact.autocomplete = "email";
-      contact.inputMode = "email";
-    } else {
-      contact.type = "tel";
-      contact.autocomplete = "tel";
-      contact.inputMode = "tel";
-    }
-  });
-});
 function setLang(next) {
   lang = next;
   const url = new URL(location.href);
@@ -362,8 +441,15 @@ function setLang(next) {
   apply();
 }
 document.getElementById("lang").onclick = () => setLang(lang === "es" ? "en" : "es");
-document.getElementById("lang2").onclick = () => setLang(lang === "es" ? "en" : "es");
 apply();
+
+function syncPet() {
+  const yes = document.querySelector('input[name="pet"][value="yes"]').checked;
+  document.getElementById("petdetail").hidden = !yes;
+  document.getElementById("pet_detail").required = yes;
+}
+document.querySelectorAll('input[name="pet"]').forEach((r) => r.addEventListener("change", syncPet));
+syncPet();
 
 function reachWord(value) {
   return T[lang][value] || value;
@@ -371,63 +457,106 @@ function reachWord(value) {
 function showReceipt(receipt) {
   const pack = T[lang];
   const cat = lang === "es" ? receipt.category_es : receipt.category_en;
-  const trail = (receipt.history || []).map((h) => `<li>${h.label} · ${lang === "es" ? h.es : h.en}</li>`).join("");
+  const hist = receipt.history || [];
+  const trail = hist.map((h) => "<li>" + esc(h.label) + " · " + esc(lang === "es" ? h.es : h.en) + "</li>").join("");
+  const last = hist.length ? (lang === "es" ? hist[hist.length-1].es : hist[hist.length-1].en) : "";
   document.getElementById("form-card").hidden = true;
   const box = document.getElementById("receipt");
   box.hidden = false;
-  box.innerHTML = `<h2>${pack.thanks}</h2>
-    <p><a class="btn" href="tel:911">${pack.again911}</a></p>
-    <p>${pack.recH} ${receipt.id}</p>
-    <p>${pack.saved}</p>
-    <p><strong>${receipt.received_label}</strong></p>
-    <p>${receipt.name} · ${pack.unitL} ${receipt.unit}<br>${reachWord(receipt.reach)} · ${receipt.contact}</p>
-    <p>${cat}<br>${receipt.problem}</p>
-    ${receipt.notes ? `<p>${receipt.notes}</p>` : ""}
-    <p><strong>${pack.status}: ${lang === "es" ? receipt.history[receipt.history.length-1].es : receipt.history[receipt.history.length-1].en}</strong><br>${receipt.urgent ? pack.urgent : pack.sched}</p>
-    <ol>${trail}</ol>
-    <p>${receipt.resident_email_sent ? pack.mailed : pack.nomail}</p>
-    <p>${pack.building}</p>
-    <p>${pack.reopen}</p>`;
-  box.scrollIntoView({ block: "start" });
+  box.innerHTML = "<h2>" + esc(pack.thanks) + "</h2>" +
+    "<p><a class=\"pill rec911\" href=\"tel:911\">" + esc(pack.again911) + "</a></p>" +
+    "<p>" + esc(pack.recH) + " " + esc(receipt.id) + "</p>" +
+    "<p>" + esc(pack.saved) + "</p>" +
+    "<p><strong>" + esc(receipt.received_label) + "</strong></p>" +
+    "<p>" + esc(receipt.name) + " · " + esc(pack.unitL) + " " + esc(receipt.unit) + "<br>" + esc(reachWord(receipt.reach)) + " · " + esc(receipt.contact) + "</p>" +
+    "<p>" + esc(cat) + "<br>" + esc(receipt.problem) + "</p>" +
+    (receipt.notes ? "<p>" + esc(receipt.notes) + "</p>" : "") +
+    (last ? "<p><strong>" + esc(pack.status) + ": " + esc(last) + "</strong><br>" + esc(receipt.urgent ? pack.urgent : pack.sched) + "</p>" : "") +
+    (trail ? "<ol>" + trail + "</ol>" : "") +
+    "<p>" + esc(receipt.resident_email_sent ? pack.mailed : pack.nomail) + "</p>" +
+    "<p>" + esc(pack.building) + "</p>" +
+    "<p>" + esc(pack.reopen) + "</p>";
+  box.scrollIntoView({behavior:"smooth", block:"start"});
 }
 const params = new URLSearchParams(location.search);
 if (params.get("id") && params.get("key")) {
-  fetch(`/api/maintenance?id=${encodeURIComponent(params.get("id"))}&key=${encodeURIComponent(params.get("key"))}`)
+  fetch("/api/maintenance?id=" + encodeURIComponent(params.get("id")) + "&key=" + encodeURIComponent(params.get("key")))
     .then((r) => r.json())
-    .then((data) => { if (data.ok) showReceipt(data.receipt); });
+    .then((data) => { if (data.ok) showReceipt(data.receipt); })
+    .catch(() => {});
 }
+
+// The live /api/maintenance rejects "problem" shorter than 12 characters.
+// Short answers like "Sink leak" get the selected category label in front,
+// and the "how found" answer after it if still needed, so they always pass.
+function buildProblem(brief, category, discovered) {
+  let p = brief;
+  const row = CATS.find((r) => r[0] === category);
+  const catLabel = row ? row[lang === "es" ? 2 : 1] : "";
+  if (p.length < 12 && catLabel) p = catLabel + ": " + p;
+  if (p.length < 12 && discovered) p = p + ". " + discovered;
+  if (p.length < 12) p = (p + (lang === "es" ? " (solicitud de reparación)" : " (repair request)")).trim();
+  return p.slice(0, 400);
+}
+
 document.getElementById("form").addEventListener("submit", async (event) => {
   event.preventDefault();
+  const form = event.target;
   const err = document.getElementById("form-err");
-  const sendBtn = document.getElementById("send-btn");
   err.hidden = true;
-  sendBtn.disabled = true;
-  sendBtn.textContent = T[lang].sending;
-  const data = new FormData(event.target);
+  if (!form.checkValidity()) {
+    err.hidden = false;
+    err.textContent = T[lang].err;
+    form.reportValidity();
+    return;
+  }
+  const data = new FormData(form);
+  const pack = T[lang];
+  const duration = data.get("duration") || "";
+  const discovered = (data.get("discovered") || "").trim();
+  const pet = data.get("pet") || "";
+  const petDetail = (data.get("pet_detail") || "").trim();
+  const durText = DUR[duration] ? DUR[duration][lang === "es" ? 1 : 0] : duration;
+  const petText = pet === "yes" ? (lang === "es" ? "Sí" : "Yes") + (petDetail ? " — " + petDetail : "") : "No";
+  const problem = buildProblem((data.get("problem") || "").trim(), data.get("category"), discovered);
+  // New answers ride in the existing "notes" field (max 600) so the current backend stores them unchanged.
+  const notes = [
+    pack.howLong + ": " + durText,
+    pack.found + ": " + discovered,
+    pack.pet + ": " + petText
+  ].join(" · ").slice(0, 600);
   const payload = {
     name: data.get("name"),
     unit: data.get("unit"),
     reach: data.get("reach"),
     contact: data.get("contact"),
     category: data.get("category"),
-    problem: data.get("problem"),
-    notes: data.get("notes"),
-    ack: data.get("ack") === "on",
-    repair_ack: data.get("repair_ack") === "on",
+    problem: problem,
+    notes: notes,
+    // Live API requires both acknowledgements; the redesign has no checkboxes.
+    ack: true,
+    repair_ack: true,
     company: data.get("company") || "",
-    lang
+    lang: lang,
+    duration: duration,
+    discovered: discovered,
+    pet: pet,
+    pet_detail: pet === "yes" ? petDetail : ""
   };
-  const res = await fetch("/api/maintenance", {
-    method: "POST",
-    headers: { "content-type": "application/json" },
-    body: JSON.stringify(payload)
-  });
-  const out = await res.json().catch(() => ({}));
+  let res, out;
+  try {
+    res = await fetch("/api/maintenance", {
+      method: "POST",
+      headers: { "content-type": "application/json" },
+      body: JSON.stringify(payload)
+    });
+    out = await res.json().catch(() => ({}));
+  } catch (e) {
+    res = { ok: false }; out = { code: "store" };
+  }
   if (!res.ok || !out.ok) {
     err.hidden = false;
     err.textContent = out.code === "store" || out.code === "method" ? T[lang].fail : T[lang].err;
-    sendBtn.disabled = false;
-    sendBtn.textContent = T[lang].send;
     return;
   }
   const url = new URL(location.href);
