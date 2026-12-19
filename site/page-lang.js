@@ -111,7 +111,7 @@
       tour: "Pedir una visita",
       call: "Llamar",
       text: "Texto",
-      maint: "Solicitud de mantenimiento",
+      maint: "Mantenimiento",
       inside: "Dentro de Ruby",
       h1: "Eche un vistazo.",
       lead: "Apartamentos de una recámara con cocinas actualizadas y áreas amplias.",
@@ -128,7 +128,7 @@
       equal: "Igualdad de oportunidad de vivienda",
       priv: "Privacidad",
       fair: "Vivienda justa",
-      maintform: "Solicitud de mantenimiento",
+      maintform: "Formulario de mantenimiento",
       title: "Fotos y recorrido | Ruby en Mosswood"
     }
   };
