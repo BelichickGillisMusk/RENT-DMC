@@ -77,3 +77,9 @@ The page is live. The mail to all three people is not.
 - Dave verifies davecollins01@gmail.com.
 - Hector's email gets added, then maintenance@ and the form can include him.
 - hello@ can include Dave only after that same verify.
+
+## This folder
+
+The live pages are in `site/`. `npm run build` copies `site/` into `dist/`. That is what rent-ruby.com serves.
+
+The other app in this folder is not the public site. Do not deploy it over rent-ruby.com. To run that app on this Mac: `npm install`, put `GEMINI_API_KEY` in `.env.local`, then `npm run dev`.
