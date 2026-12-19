@@ -7,7 +7,7 @@
 <meta name="description" content="Repair request for residents at 3875 Ruby Street, Oakland. If you are in the building and it is an emergency, call 911.">
 <link rel="canonical" href="https://rent-ruby.com/maintenance">
 <link rel="icon" href="/favicon.svg">
-<title>Maintenance form | Ruby at Mosswood</title>
+<title>Maintenance Request | Ruby at Mosswood</title>
 <style>
 :root{--navy:#003087;--blue:#4B9CD3;--paper:#ffffff;--wash:#ffffff;--line:#4B9CD3}
 *{box-sizing:border-box}
@@ -45,6 +45,15 @@ textarea{min-height:96px}
 fieldset{border:0;margin:12px 0 0;padding:0}
 .choices{display:flex;gap:8px;flex-wrap:wrap}
 .choices label{font-weight:650;border:2px solid var(--blue);border-radius:4px;padding:10px 12px;margin:0;color:var(--navy)}
+.topic-tiles{display:grid;grid-template-columns:1fr;gap:10px;margin-top:8px}
+.topic-tile{display:flex;align-items:center;gap:12px;min-height:64px;border:2px solid var(--blue);border-radius:8px;padding:8px;margin:0;background:#fff;cursor:pointer;font-weight:650;color:var(--navy)}
+.topic-tile input{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+.topic-tile .num{flex:0 0 48px;width:48px;height:48px;display:grid;place-items:center;border:2px solid var(--blue);border-radius:8px;font:700 22px/1 Georgia,serif;background:#fff;color:var(--navy)}
+.topic-tile .topic{font-size:18px;line-height:1.25}
+.topic-tile:has(input:checked){border-color:var(--navy)}
+.topic-tile:has(input:checked) .num{background:var(--navy);color:#fff;border-color:var(--navy)}
+.topic-tile:focus-within{outline:3px solid var(--navy);outline-offset:2px}
+@media(min-width:720px){.topic-tiles{grid-template-columns:1fr 1fr}}
 .check{display:flex;gap:10px;align-items:flex-start;font-weight:650}
 .check input{width:auto;margin-top:4px}
 button[type=submit]{margin-top:14px;padding:14px 18px;color:var(--navy)}
@@ -73,7 +82,7 @@ small{color:var(--navy)}
   </div>
 </header>
 <main class="wrap">
-  <h1 data-i18n="h1">Maintenance form</h1>
+  <h1 data-i18n="h1">Maintenance Request</h1>
   <div class="hero-grid">
     <div class="safety">
       <section class="card" id="safety">
@@ -117,8 +126,9 @@ small{color:var(--navy)}
         <label data-i18n="contactL" for="contact">Phone, text number, or email</label>
         <input id="contact" name="contact" required maxlength="120" aria-describedby="contact-help" placeholder="510-555-0199">
         <p class="helper" id="contact-help" data-i18n="contactHelp">The number or email we use when the status changes.</p>
-        <label data-i18n="catL" for="category">What's wrong</label>
-        <select id="category" name="category" required></select>
+        <p id="cat-label" data-i18n="catL">What's wrong</p>
+        <p class="helper" id="cat-help" data-i18n="catHelp">Tap a number.</p>
+        <div class="topic-tiles" id="topic-tiles" role="radiogroup" aria-labelledby="cat-label"></div>
         <label data-i18n="probL" for="problem">What is broken, and where?</label>
         <textarea id="problem" name="problem" required maxlength="400" placeholder="Kitchen faucet will not shut off." aria-describedby="prob-help"></textarea>
         <p class="helper" id="prob-help" data-i18n="probHelp">The room, and what will not work.</p>
@@ -160,7 +170,7 @@ small{color:var(--navy)}
     <p><a class="btn" href="tel:911" data-i18n="call911">Call 911</a> <button type="button" id="lang2" class="btn">Español</button></p>
     <p data-i18n="footRep">For a repair, the building line is 628-999-3912. That is not the call from inside an emergency.</p>
     <p>3875 Ruby Street, Oakland, CA 94609<br><a href="mailto:hello@rent-ruby.com">hello@rent-ruby.com</a> · <a href="tel:6289993912">628-999-3912</a></p>
-    <p><a href="/">Ruby</a> · <a href="/maintenance">Maintenance</a></p>
+    <p><a href="/">Ruby</a> · <a href="/maintenance" data-i18n="h1">Maintenance Request</a></p>
   </div>
 </footer>
 <script>
@@ -190,7 +200,7 @@ const T = {
     laterH:"Numbers that are not for something happening now",
     textP:"Text a repair to 628-999-3912. Put your unit first, then what is broken. Say if you have a pet we should watch for.",
     textGo:"Text 628-999-3912",
-    h1:"Maintenance form",
+    h1:"Maintenance Request",
     lead:"This is a repair request. It is not a tip line, and it is not a place to complain about the color of the tile, the rent, or a neighbor.",
     hazH:"Hazardous materials",
     pol2:"Oakland Police non-emergency is (510) 777-3333. It is not a tip line, and it is not for a fire or a gas smell. A person at risk is 911.",
@@ -213,6 +223,7 @@ const T = {
     phone:"Phone", text:"Text", email:"Email",
     contactL:"Phone, text number, or email",
     catL:"What's wrong",
+    catHelp:"Tap a number.",
     probL:"What is broken, and where?",
     notesL:"Notes. Optional.",
     nameHelp:"The name of the person in the unit.",
@@ -229,6 +240,8 @@ const T = {
     err:"Check the form. Name, unit, a real phone or email, the repair, and both boxes are required.",
     fail:"The request did not save. Call 628-999-3912.",
     recH:"Receipt",
+    thanks:"Thanks. We will respond as soon as we can.",
+    again911:"If this is an emergency, call 911.",
     saved:"We saved this repair request.",
     status:"Status",
     urgent:"Urgent. Same day once a person sees it.",
@@ -249,7 +262,7 @@ const T = {
     laterH:"Números que no son para algo que está ocurriendo ahora",
     textP:"Envíe un texto de reparación al 628-999-3912. Ponga su unidad primero y luego lo que está descompuesto. Avise si tiene una mascota que debamos cuidar.",
     textGo:"Texto al 628-999-3912",
-    h1:"Formulario de mantenimiento",
+    h1:"Solicitud de mantenimiento",
     lead:"Esto es una solicitud de reparación. No es una línea de denuncias, ni el lugar para quejarse del color del azulejo, del alquiler o de un vecino.",
     hazH:"Materiales peligrosos",
     pol2:"La línea de no emergencia de la Policía de Oakland es (510) 777-3333. No es una línea de denuncias, ni es para un incendio o un olor a gas. Una persona en riesgo es el 911.",
@@ -272,6 +285,7 @@ const T = {
     phone:"Teléfono", text:"Texto", email:"Correo",
     contactL:"Teléfono, número de texto o correo",
     catL:"Qué está mal",
+    catHelp:"Toque un número.",
     probL:"Qué está dañado, y dónde?",
     notesL:"Notas. Opcional.",
     nameHelp:"El nombre de la persona en la unidad.",
@@ -288,6 +302,8 @@ const T = {
     err:"Revise el formulario. Nombre, unidad, un teléfono o correo real, la reparación y las dos casillas son obligatorios.",
     fail:"La solicitud no se guardó. Llame al 628-999-3912.",
     recH:"Comprobante",
+    thanks:"Gracias. Responderemos lo antes posible.",
+    again911:"Si esto es una emergencia, llame al 911.",
     saved:"Guardamos esta solicitud de reparación.",
     status:"Estado",
     urgent:"Urgente. El mismo día en que una persona lo ve.",
@@ -306,12 +322,19 @@ function apply() {
     const key = el.getAttribute("data-i18n");
     if (pack[key]) el.textContent = pack[key];
   });
+  document.title = pack.h1 + " | Ruby at Mosswood";
   document.getElementById("lang").textContent = lang === "es" ? "English" : "Español";
   document.getElementById("lang2").textContent = lang === "es" ? "English" : "Español";
-  const sel = document.getElementById("category");
-  const current = sel.value;
-  sel.innerHTML = CATS.map((row) => `<option value="${row[0]}">${lang === "es" ? row[2] : row[1]}</option>`).join("");
-  if (current) sel.value = current;
+  const picked = (document.querySelector('input[name="category"]:checked') || {}).value || "";
+  const tiles = document.getElementById("topic-tiles");
+  tiles.innerHTML = CATS.map((row, i) => {
+    const label = lang === "es" ? row[2] : row[1];
+    return `<label class="topic-tile"><input type="radio" name="category" value="${row[0]}" required><span class="num">${i + 1}</span><span class="topic">${label}</span></label>`;
+  }).join("");
+  if (picked) {
+    const again = tiles.querySelector(`input[value="${picked}"]`);
+    if (again) again.checked = true;
+  }
   document.getElementById("problem").placeholder = lang === "es" ? "La llave de la cocina no cierra." : "Kitchen faucet will not shut off.";
   document.getElementById("notes").placeholder = lang === "es" ? "Perro en la cocina." : "Dog in the kitchen.";
   const contact = document.getElementById("contact");
@@ -352,7 +375,9 @@ function showReceipt(receipt) {
   document.getElementById("form-card").hidden = true;
   const box = document.getElementById("receipt");
   box.hidden = false;
-  box.innerHTML = `<h2>${pack.recH} ${receipt.id}</h2>
+  box.innerHTML = `<h2>${pack.thanks}</h2>
+    <p><a class="btn" href="tel:911">${pack.again911}</a></p>
+    <p>${pack.recH} ${receipt.id}</p>
     <p>${pack.saved}</p>
     <p><strong>${receipt.received_label}</strong></p>
     <p>${receipt.name} · ${pack.unitL} ${receipt.unit}<br>${reachWord(receipt.reach)} · ${receipt.contact}</p>
@@ -363,6 +388,7 @@ function showReceipt(receipt) {
     <p>${receipt.resident_email_sent ? pack.mailed : pack.nomail}</p>
     <p>${pack.building}</p>
     <p>${pack.reopen}</p>`;
+  box.scrollIntoView({ block: "start" });
 }
 const params = new URLSearchParams(location.search);
 if (params.get("id") && params.get("key")) {

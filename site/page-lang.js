@@ -7,7 +7,7 @@
       email: "Correo",
       viewing: "Pedir una visita",
       photos: "Fotos",
-      maint: "Mantenimiento",
+      maint: "Solicitud de mantenimiento",
       textus: "Texto",
       book: "Reservar una visita",
       h1: "Oakland a su puerta.<br>La Bahía al alcance.",
@@ -82,7 +82,7 @@
       app: "Pedir una solicitud",
       fair: "Vivienda justa y accesibilidad",
       privacy: "Aviso de privacidad",
-      maintform: "Formulario de mantenimiento",
+      maintform: "Solicitud de mantenimiento",
       portal: "Portal del residente",
       cal: "California es su patio.",
       see: "Venga a ver Ruby.",
@@ -111,7 +111,7 @@
       tour: "Pedir una visita",
       call: "Llamar",
       text: "Texto",
-      maint: "Mantenimiento",
+      maint: "Solicitud de mantenimiento",
       inside: "Dentro de Ruby",
       h1: "Eche un vistazo.",
       lead: "Apartamentos de una recámara con cocinas actualizadas y áreas amplias.",
@@ -128,7 +128,7 @@
       equal: "Igualdad de oportunidad de vivienda",
       priv: "Privacidad",
       fair: "Vivienda justa",
-      maintform: "Formulario de mantenimiento",
+      maintform: "Solicitud de mantenimiento",
       title: "Fotos y recorrido | Ruby en Mosswood"
     }
   };
