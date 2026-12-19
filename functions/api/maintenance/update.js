@@ -1,4 +1,4 @@
-import { esc, pacific, pageShell, statusLabel, mailResident } from "../../../maint-util.js";
+import { esc, pacific, pageShell, statusLabel, residentMessage, stageMail, withMailQueue } from "../../../maint-util.js";
 
 const ALLOWED = new Set(["on_it", "scheduled", "done"]);
 
@@ -17,19 +17,20 @@ export async function onRequest(context) {
   const rec = JSON.parse(raw);
   if (token !== rec.staff_token) return html("Not updated", "<p>That link is not valid.</p>", 403);
   const now = new Date().toISOString();
+  let queueId = "";
   if (rec.status !== status) {
     rec.status = status;
     rec.history = rec.history || [];
     rec.history.push({ at: now, status, event: "status" });
-    const sent = await mailResident(env, rec, "status");
-    if (sent) rec.resident_email_sent = true;
+    const msg = residentMessage(rec, "status");
     await env.MAINT.put(`req:${id}`, JSON.stringify(rec));
+    if (msg) queueId = await stageMail(env, request, [msg]);
   }
   const label = statusLabel(status, "en");
-  return html(
+  return withMailQueue(html(
     `Status · ${label}`,
     `<p>Request <strong>${esc(rec.id)}</strong> · Unit ${esc(rec.unit)}</p><p>Status is <strong>${esc(label)}</strong>.</p><p>Logged ${esc(pacific(now))}.</p><p>The resident sees this status on their receipt. There is no reply thread.</p>`
-  );
+  ), queueId);
 }
 
 function html(title, body, status = 200) {

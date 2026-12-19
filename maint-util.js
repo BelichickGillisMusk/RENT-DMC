@@ -123,26 +123,22 @@ export function publicView(rec) {
   };
 }
 
-export async function sendMail(env, { to, subject, text, replyTo }) {
-  const { EmailMessage } = await import("cloudflare:email");
-  const safeTo = oneLine(to, 120);
-  const safeSubject = oneLine(subject, 180);
-  const lines = [
-    `From: Ruby Maintenance <${FROM}>`,
-    `To: ${safeTo}`,
-    replyTo ? `Reply-To: ${oneLine(replyTo, 120)}` : "",
-    `Subject: ${safeSubject}`,
-    "MIME-Version: 1.0",
-    "Content-Type: text/plain; charset=UTF-8",
-    "Content-Transfer-Encoding: 8bit",
-    "",
-    String(text || "").replace(/\r?\n/g, "\r\n")
-  ].filter((line) => line !== "");
-  const msg = new EmailMessage(FROM, safeTo, lines.join("\r\n"));
-  await env.EMAIL.send(msg);
+function sameSecret(got, want) {
+  const x = String(got || "");
+  const y = String(want || "");
+  if (!y || x.length !== y.length) return false;
+  let n = 0;
+  for (let i = 0; i < x.length; i++) n |= x.charCodeAt(i) ^ y.charCodeAt(i);
+  return n === 0;
 }
 
-export async function mailStaff(env, rec, origin) {
+function queueId() {
+  const bytes = new Uint8Array(16);
+  crypto.getRandomValues(bytes);
+  return [...bytes].map((n) => n.toString(16).padStart(2, "0")).join("");
+}
+
+export function staffMessages(env, rec, origin) {
   const cat = CATEGORIES[rec.category];
   const tier = cat.urgent
     ? "URGENT habitability. Same day once a person sees this log. Not a 30-day item."
@@ -167,6 +163,7 @@ export async function mailStaff(env, rec, origin) {
     "",
     "This email is the building copy. hello@rent-ruby.com is the public address.",
     "Owner copy: fsu9913@gmail.com. Manager copy: davecollins01@gmail.com.",
+    "No separate maintenance inbox was on file. These two copies are the owner and the manager.",
     "",
     "Set the status the resident will see. There is no comment box.",
     `We're on it: ${origin}/api/maintenance/update?id=${rec.id}&token=${rec.staff_token}&status=on_it`,
@@ -179,26 +176,16 @@ export async function mailStaff(env, rec, origin) {
     `Building phone ${BUILDING_PHONE}. Do not treat gas, fire, or a medical emergency as this form.`
   ].join("\n");
   const subject = `${rec.test ? "TEST · " : ""}Ruby repair · Unit ${rec.unit} · ${cat.en}`;
-  const results = [];
-  for (const to of STAFF) {
-    try {
-      await sendMail(env, { to, subject, text, replyTo: rec.reach === "email" ? rec.contact : "" });
-      results.push({ to, ok: true });
-    } catch (err) {
-      results.push({ to, ok: false, error: String(err && err.message || err).slice(0, 180) });
-    }
-  }
-  return results;
+  const replyTo = rec.reach === "email" ? rec.contact : "";
+  return STAFF.map((to) => ({ kind: "staff", reqId: rec.id, to, subject, text, replyTo }));
 }
 
-export async function mailResident(env, rec, kind) {
-  if (rec.reach !== "email") return false;
+export function residentMessage(rec, kind) {
+  if (rec.reach !== "email") return null;
   const cat = CATEGORIES[rec.category];
   const es = rec.lang === "es";
   const status = statusLabel(rec.status, rec.lang);
-  const subject = es
-    ? `Ruby ${rec.id} · ${status}`
-    : `Ruby ${rec.id} · ${status}`;
+  const subject = `Ruby ${rec.id} · ${status}`;
   const text = es
     ? [
         "Ruby en Mosswood · comprobante de reparación",
@@ -238,12 +225,23 @@ export async function mailResident(env, rec, kind) {
         "Gas, fire, or someone hurt: call 911. A representative in the building: 628-999-3912.",
         "This is not a complaint about tile color or the rent."
       ].join("\n");
-  try {
-    await sendMail(env, { to: rec.contact, subject, text });
-    return true;
-  } catch (err) {
-    return false;
-  }
+  return { kind: "resident", reqId: rec.id, to: rec.contact, subject, text, replyTo: "" };
+}
+
+export async function stageMail(env, request, messages) {
+  const clean = (messages || []).filter(Boolean);
+  if (!clean.length || !env.MAINT) return "";
+  if (!sameSecret(request.headers.get("x-ruby-mail") || "", env.MAINT_LOG_KEY || "")) return "";
+  const id = queueId();
+  await env.MAINT.put(`mailq:${id}`, JSON.stringify(clean), { expirationTtl: 3600 });
+  return id;
+}
+
+export function withMailQueue(response, queueId) {
+  if (!queueId) return response;
+  const headers = new Headers(response.headers);
+  headers.set("x-ruby-mailq", queueId);
+  return new Response(response.body, { status: response.status, headers });
 }
 
 export function pageShell(title, body) {

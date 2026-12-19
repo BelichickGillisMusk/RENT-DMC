@@ -1,4 +1,4 @@
-import { validate, publicView, mailStaff, mailResident, CATEGORIES, isTestUnit } from "../../maint-util.js";
+import { validate, publicView, staffMessages, residentMessage, stageMail, withMailQueue, CATEGORIES, isTestUnit } from "../../maint-util.js";
 
 function json(data, status = 200) {
   return new Response(JSON.stringify(data), {
@@ -51,17 +51,17 @@ export async function onRequest(context) {
     staff_mail: [],
     history: [{ at: now, status: "received", event: "received" }]
   };
-  await env.MAINT.put(`req:${rec.id}`, JSON.stringify(rec));
   const origin = "https://rent-ruby.com";
-  rec.staff_mail = await mailStaff(env, rec, origin);
-  rec.resident_email_sent = await mailResident(env, rec, "receipt");
+  const messages = [...staffMessages(env, rec, origin), residentMessage(rec, "receipt")].filter(Boolean);
+  rec.staff_mail = messages.filter((row) => row.kind === "staff").map((row) => ({ to: row.to, ok: false, error: "queued" }));
   await env.MAINT.put(`req:${rec.id}`, JSON.stringify(rec));
-  return json({
+  const queueId = await stageMail(env, request, messages);
+  return withMailQueue(json({
     ok: true,
     receipt: publicView(rec),
     key: rec.resident_key,
-    staff_delivered: rec.staff_mail.some((row) => row.ok)
-  });
+    staff_delivered: false
+  }), queueId);
 }
 
 async function readOne(url, env) {
