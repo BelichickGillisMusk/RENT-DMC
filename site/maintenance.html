@@ -261,7 +261,7 @@ footer a{display:inline-block;padding:10px 4px;min-height:44px}
         <p class="sub911" data-i18n="e911sub">Gas leak, fire, smoke, chemical spill, or medical emergency — leave the building first, then call 911.</p>
         <ul class="nums">
           <li class="big"><span class="n" data-i18n="n1">Emergency (Fire / HazMat / Medical)</span><a href="tel:911">911</a></li>
-          <li><span class="n" data-i18n="n2">PG&E 24/7 Gas Emergency</span><a href="tel:18007435000">1-800-743-5000</a></li>
+          <li><span class="n" data-i18n="n2">PG&#38;E 24/7 Gas Emergency</span><a href="tel:18007435000">1-800-743-5000</a></li>
           <li><span class="n" data-i18n="n3">Oakland Fire Non-Emergency</span><a href="tel:15104443322">(510) 444-3322</a></li>
           <li><span class="n" data-i18n="n4">Building Representative</span><a href="tel:6289993912">628-999-3912</a></li>
         </ul>
@@ -270,15 +270,15 @@ footer a{display:inline-block;padding:10px 4px;min-height:44px}
       <section class="scard">
         <h2 data-i18n="guidesH">Safety Guides</h2>
         <ul class="links">
-          <li><a id="gaslink" href="https://www.pge.com/en/outages-and-safety/safety/gas-safety.html" target="_blank" rel="noopener" data-i18n="g1">If you smell gas (PG&E)</a></li>
-          <li><a href="https://www.nfpa.org/education-and-research/home-fire-safety/escape-planning" target="_blank" rel="noopener" data-i18n="g2">Using a fire escape & escape planning (NFPA)</a></li>
-          <li><a href="https://www.oaklandca.gov/departments/fire" target="_blank" rel="noopener" data-i18n="g3">Oakland Fire Dept & HazMat Unit</a></li>
+          <li><a id="gaslink" href="https://www.pge.com/en/outages-and-safety/safety/gas-safety.html" target="_blank" rel="noopener" data-i18n="g1">If you smell gas (PG&#38;E)</a></li>
+          <li><a href="https://www.nfpa.org/education-and-research/home-fire-safety/escape-planning" target="_blank" rel="noopener" data-i18n="g2">Using a fire escape &#38; escape planning (NFPA)</a></li>
+          <li><a href="https://www.oaklandca.gov/departments/fire" target="_blank" rel="noopener" data-i18n="g3">Oakland Fire Dept &#38; HazMat Unit</a></li>
           <li><a href="https://health.alamedacountyca.gov/division/hazardous-materials-division-certified-unified-program-agency/" target="_blank" rel="noopener" data-i18n="g4">Alameda County HazMat Division</a></li>
         </ul>
       </section>
 
       <section class="scard">
-        <h2 data-i18n="noticesH">Required Oakland Notices & Laws</h2>
+        <h2 data-i18n="noticesH">Required Oakland Notices &#38; Laws</h2>
         <ul class="links">
           <li><a href="https://www.oaklandca.gov/files/assets/city/v/1/housing-comm-dev/documents/rap/form_notice-to-tenants-of-rap-notice-all-languages_-en-ch-sp_12.30.24.pdf" target="_blank" rel="noopener" data-i18n="o1">Oakland Rent Adjustment Program (RAP) Notice</a></li>
           <li><a href="https://www.oaklandca.gov/Community/Housing-Programs-Support/Rent-Adjustment-Program-RAP/For-Property-Owners/Notice-to-Tenants-of-the-Tenant-Protection-Ordinance" target="_blank" rel="noopener" data-i18n="o2">Tenant Protection Ordinance Notice</a></li>
@@ -406,7 +406,7 @@ const T = {
   }
 };
 let lang = new URLSearchParams(location.search).get("lang") === "es" ? "es" : "en";
-function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&","<":"<",">":">",'"':""","'":"&#39;"}[c]));}
+function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"\u0026amp;","<":"\u003c",">":"\u003e",'"':"\u0022","'":"&#39;"}[c]));}
 function apply() {
   const pack = T[lang];
   document.documentElement.lang = lang;
