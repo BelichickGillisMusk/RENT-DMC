@@ -3,13 +3,12 @@
   const pages = {
     home: {
       call: "Llamar",
-      text: "Texto #Ruby",
+      text: "Texto",
       email: "Correo",
       viewing: "Pedir una visita",
       photos: "Fotos",
       maint: "Mantenimiento",
-      textus: "Texto #Ruby",
-      rubycode: "Posible renta. Empiece el texto con #Ruby.",
+      textus: "Texto",
       book: "Reservar una visita",
       h1: "Oakland a su puerta.<br>La Bahía al alcance.",
       sub: "Una base para caminar, cerca de salud, trabajo creativo y tecnología. Camine a Kaiser, Summit, BART MacArthur, cafés y Mosswood Park. Conexión a San Francisco, UC Berkeley, Pixar en Emeryville y el resto del Área de la Bahía.",
